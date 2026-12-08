@@ -1,0 +1,320 @@
+:root {
+  color-scheme: light;
+  --ink: #26332e;
+  --muted: #748078;
+  --green: #245c4b;
+  --green-dark: #19493b;
+  --cream: #fffaf5;
+  --line: #e8e7df;
+  --coral: #e77860;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+}
+
+.site-header {
+  height: 78px;
+  padding: 0 clamp(22px, 7vw, 104px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #f1eee8;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--green);
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border-radius: 11px 11px 11px 3px;
+  background: var(--coral);
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.header-note {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.intro {
+  padding: 68px clamp(22px, 7vw, 104px) 57px;
+  background:
+    radial-gradient(ellipse at 86% 20%, rgba(245, 220, 187, 0.44), transparent 31%),
+    var(--cream);
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+h1 {
+  max-width: 580px;
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(43px, 6vw, 70px);
+  font-weight: 400;
+  letter-spacing: -2.5px;
+  line-height: 1.04;
+}
+
+.intro-copy {
+  margin: 17px 0 29px;
+  color: #64716a;
+  font-size: 15px;
+}
+
+.search-form {
+  max-width: 675px;
+  padding: 15px 16px 16px 20px;
+  border: 1px solid #e8e4da;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 8px 26px rgba(49, 56, 49, 0.06);
+}
+
+.search-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.search-controls {
+  display: flex;
+  gap: 12px;
+}
+
+.search-controls input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+
+.search-controls input::placeholder {
+  color: #9aa39d;
+}
+
+.search-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 43px;
+  padding: 0 19px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--green);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.search-controls button:hover {
+  transform: translateY(-1px);
+  background: var(--green-dark);
+}
+
+.search-controls button span:first-child {
+  font-size: 21px;
+  line-height: 1;
+}
+
+.results {
+  padding: 48px clamp(22px, 7vw, 104px) 70px;
+}
+
+.results-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.results-heading .eyebrow {
+  margin-bottom: 7px;
+}
+
+h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: -0.7px;
+}
+
+.result-count {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.status:empty {
+  display: none;
+}
+
+.listing-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px 19px;
+}
+
+.listing-card {
+  min-width: 0;
+}
+
+.listing-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.24;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f1dfd1, #dce8df);
+}
+
+.listing-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 230ms ease;
+}
+
+.listing-card:hover .listing-photo img {
+  transform: scale(1.035);
+}
+
+.listing-details {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.listing-name {
+  overflow: hidden;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+}
+
+.listing-location {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.listing-rating {
+  flex: 0 0 auto;
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.listing-rating span {
+  color: var(--coral);
+}
+
+.listing-price {
+  margin: 9px 0 0;
+  font-size: 13px;
+}
+
+.listing-price strong {
+  font-size: 15px;
+}
+
+footer {
+  padding: 23px;
+  border-top: 1px solid #f1eee8;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (max-width: 980px) {
+  .listing-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .site-header {
+    height: 66px;
+  }
+
+  .header-note {
+    font-size: 11px;
+  }
+
+  .intro {
+    padding-top: 52px;
+  }
+
+  .search-form {
+    padding: 14px;
+  }
+
+  .search-controls button {
+    padding: 0 14px;
+  }
+
+  .listing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 23px 13px;
+  }
+
+  .listing-photo {
+    aspect-ratio: 1.08;
+  }
+
+  .results {
+    padding-top: 38px;
+  }
+}
+
+@media (max-width: 390px) {
+  .listing-grid {
+    grid-template-columns: 1fr;
+  }
+}

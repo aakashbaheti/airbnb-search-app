@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fffaf5">
+    <title>Stayfinder | Find your next stay</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Stayfinder home">
+        <span class="brand-mark" aria-hidden="true">s</span>
+        <span>stayfinder</span>
+      </a>
+      <span class="header-note">Real homes. Real places.</span>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">YOUR NEXT GETAWAY STARTS HERE</p>
+        <h1 id="page-title">Find a place<br>to feel at home.</h1>
+        <p class="intro-copy">Explore stays from cities and neighborhoods around the world.</p>
+
+        <form class="search-form" id="search-form">
+          <label for="location">Where do you want to go?</label>
+          <div class="search-controls">
+            <input
+              id="location"
+              name="location"
+              type="search"
+              maxlength="80"
+              placeholder="Try Porto, Brooklyn, or Copacabana"
+              autocomplete="off"
+            >
+            <button type="submit">
+              <span aria-hidden="true">⌕</span>
+              <span>Search</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="results" aria-labelledby="results-title">
+        <div class="results-heading">
+          <div>
+            <p class="eyebrow">HANDPICKED FOR YOU</p>
+            <h2 id="results-title">Places to stay</h2>
+          </div>
+          <p class="result-count" id="result-count" aria-live="polite"></p>
+        </div>
+        <p class="status" id="status" role="status">Finding lovely places to stay…</p>
+        <div class="listing-grid" id="listing-grid"></div>
+      </section>
+    </main>
+
+    <footer>Stay curious. Find somewhere wonderful.</footer>
+  </body>
+</html>
