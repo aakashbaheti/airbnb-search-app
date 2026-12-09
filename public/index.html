@@ -3,41 +3,122 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#fffaf5">
-    <title>Stayfinder | Find your next stay</title>
+    <meta name="theme-color" content="#ffffff">
+    <title>GroupStay | Travel together. Spend smarter.</title>
     <link rel="stylesheet" href="/styles.css">
     <script src="/app.js" defer></script>
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/" aria-label="Stayfinder home">
-        <span class="brand-mark" aria-hidden="true">s</span>
-        <span>stayfinder</span>
+      <a class="brand" href="/" aria-label="GroupStay home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GroupStay</span>
       </a>
-      <span class="header-note">Real homes. Real places.</span>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link is-active" href="#search" aria-current="page">Search</a>
+        <a class="nav-link" href="/shortlist" title="Shortlist page coming soon">Shortlist</a>
+        <a class="nav-link" href="/dashboard" title="Dashboard page coming soon">Dashboard</a>
+      </nav>
     </header>
 
     <main>
-      <section class="intro" aria-labelledby="page-title">
-        <p class="eyebrow">YOUR NEXT GETAWAY STARTS HERE</p>
-        <h1 id="page-title">Find a place<br>to feel at home.</h1>
-        <p class="intro-copy">Explore stays from cities and neighborhoods around the world.</p>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> MADE FOR THE WHOLE CREW</p>
+          <h1 id="page-title">Good trips are better <span>together.</span></h1>
+          <p class="hero-tagline">Travel together. Spend smarter.</p>
+          <p class="hero-description">Find a real stay that fits your group, then see what it costs each person per night.</p>
+        </div>
+        <aside class="hero-card" aria-label="GroupStay trip planning highlights">
+          <div class="hero-card-icon" aria-hidden="true">✦</div>
+          <p class="hero-card-kicker">A little more in sync</p>
+          <h2>One stay. Clear costs.</h2>
+          <p>Compare group-friendly homes with the per-person price right up front.</p>
+          <div class="hero-card-rule"></div>
+          <p class="hero-card-foot"><span aria-hidden="true">↗</span> Less guesswork, better group plans</p>
+        </aside>
+      </section>
+
+      <section class="search-section" id="search" aria-labelledby="search-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR NEXT GROUP GETAWAY</p>
+            <h2 id="search-title">Find your place</h2>
+          </div>
+          <p class="section-hint">Fine-tune the search for your crew.</p>
+        </div>
 
         <form class="search-form" id="search-form">
-          <label for="location">Where do you want to go?</label>
-          <div class="search-controls">
-            <input
-              id="location"
-              name="location"
-              type="search"
-              maxlength="80"
-              placeholder="Try Porto, Brooklyn, or Copacabana"
-              autocomplete="off"
-            >
-            <button type="submit">
-              <span aria-hidden="true">⌕</span>
-              <span>Search</span>
-            </button>
+          <div class="filter-grid">
+            <label class="filter-location" for="location">
+              City or neighborhood
+              <input
+                id="location"
+                name="location"
+                type="search"
+                maxlength="80"
+                placeholder="Where are you headed?"
+                autocomplete="off"
+              >
+            </label>
+            <label for="travelers">
+              Group size
+              <span class="input-wrap">
+                <input id="travelers" name="travelers" type="number" min="1" max="100" step="1" value="4" required>
+                <span class="input-suffix">travelers</span>
+              </span>
+            </label>
+            <label for="max-price">
+              Budget per person / night
+              <span class="input-wrap">
+                <input id="max-price" name="maxPricePerPerson" type="number" min="0" max="999999999" step="0.01" placeholder="Any budget">
+              </span>
+            </label>
+            <label for="min-bedrooms">
+              Minimum bedrooms
+              <input id="min-bedrooms" name="minBedrooms" type="number" min="0" max="50" step="1" value="0">
+            </label>
+            <label for="min-rating">
+              Guest rating
+              <select id="min-rating" name="minRating">
+                <option value="">Any rating</option>
+                <option value="3">3+ stars</option>
+                <option value="4">4+ stars</option>
+                <option value="4.5">4.5+ stars</option>
+              </select>
+            </label>
+            <label for="currency">
+              Currency
+              <select id="currency" name="currency">
+                <option value="">Any currency</option>
+                <option value="AUD">AUD · Australian dollar</option>
+                <option value="BRL">BRL · Brazilian real</option>
+                <option value="CAD">CAD · Canadian dollar</option>
+                <option value="EUR">EUR · Euro</option>
+                <option value="HKD">HKD · Hong Kong dollar</option>
+                <option value="TRY">TRY · Turkish lira</option>
+                <option value="USD">USD · US dollar</option>
+              </select>
+            </label>
+            <label for="sort-by">
+              Sort by
+              <select id="sort-by" name="sortBy">
+                <option value="rating_desc">Top rated</option>
+                <option value="price_asc">Price: low to high</option>
+                <option value="price_desc">Price: high to low</option>
+              </select>
+            </label>
+          </div>
+          <div class="search-form-footer">
+            <p class="currency-note"><span aria-hidden="true">ⓘ</span> Choose a currency when setting a budget or sorting by price. Prices are never converted.</p>
+            <div class="search-actions">
+              <button type="button" class="clear-button" id="clear-filters">Clear Filters</button>
+              <button type="submit" class="search-button">
+                <span aria-hidden="true">⌕</span>
+                <span>Find Stays</span>
+              </button>
+            </div>
           </div>
         </form>
       </section>
@@ -45,16 +126,23 @@
       <section class="results" aria-labelledby="results-title">
         <div class="results-heading">
           <div>
-            <p class="eyebrow">HANDPICKED FOR YOU</p>
-            <h2 id="results-title">Places to stay</h2>
+            <p class="eyebrow">REAL HOMES FOR YOUR NEXT ADVENTURE</p>
+            <h2 id="results-title">Stays for your group</h2>
           </div>
           <p class="result-count" id="result-count" aria-live="polite"></p>
         </div>
-        <p class="status" id="status" role="status">Finding lovely places to stay…</p>
+        <p class="status is-loading" id="status" role="status" aria-live="polite" aria-busy="true">Finding stays for your crew…</p>
         <div class="listing-grid" id="listing-grid"></div>
       </section>
     </main>
 
-    <footer>Stay curious. Find somewhere wonderful.</footer>
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="/" aria-label="GroupStay home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GroupStay</span>
+      </a>
+      <p>Travel together. Spend smarter.</p>
+      <span class="footer-note">Made for trips worth sharing.</span>
+    </footer>
   </body>
 </html>

@@ -36,6 +36,63 @@ You do three things. The AI agent does the rest.
 
 Stuck anywhere? Tell the agent exactly what you see and ask what to do.
 
+## GroupStay search API
+
+`GET /` serves the search page. The page calls `GET /api/listings`; all filters, currency matching, sorting, and total counting run in MongoDB, and only the first 24 matching listings are returned.
+
+### Query parameters
+
+| Parameter | Meaning | Accepted values |
+|---|---|---|
+| `location` | Case-insensitive substring search across market and neighborhood | Optional text, up to 80 characters |
+| `travelers` | Minimum listing capacity and divisor used for per-person cost | Integer from 1 to 100; defaults to 2 |
+| `maxPricePerPerson` | Maximum nightly price divided by the requested traveler count | Optional non-negative amount with up to 2 decimal places; requires `currency` |
+| `minBedrooms` | Minimum bedroom count | Integer from 0 to 50; defaults to 0 |
+| `minRating` | Minimum guest rating | Optional number from 0 to 5 |
+| `currency` | Restricts results to one local currency | Optional `AUD`, `BRL`, `CAD`, `EUR`, `HKD`, `TRY`, or `USD`; required for a budget filter or price sort |
+| `sortBy` | Sort order | `rating_desc` (default), `price_asc`, or `price_desc`; price sorts require `currency` |
+
+Prices are not converted between currencies. The API rejects budget and price-sort requests without a supported currency, and applies the currency match before comparing or sorting prices.
+
+Example:
+
+```text
+/api/listings?location=Porto&travelers=4&currency=EUR&maxPricePerPerson=20&minBedrooms=3&minRating=4&sortBy=price_asc
+```
+
+### Successful response shape
+
+The example shows one listing from the `listings` array; the photo URL is illustrative.
+
+```json
+{
+  "travelers": 4,
+  "currency": "EUR",
+  "total": 27,
+  "listings": [
+    {
+      "id": "10006546",
+      "name": "Ribeira Charming Duplex",
+      "city": "Porto",
+      "neighborhood": "",
+      "photo": "https://example.invalid/listing.jpg",
+      "currency": "EUR",
+      "accommodates": 8,
+      "bedrooms": 3,
+      "price": 80,
+      "pricePerPerson": 20,
+      "rating": 4.45
+    }
+  ]
+}
+```
+
+`total` is the number of matches after every filter and before the 24-listing response limit. `id` is the original MongoDB `_id` converted to a string; use it as the saved-listing key. `price` and `pricePerPerson` are numeric JSON values converted from MongoDB Decimal128 prices, and both are in the returned listing's `currency`. The top-level `currency` is the requested currency or `null`; a listing's currency can be `null` if its country code is not mapped. `pricePerPerson` divides the nightly price by the requested `travelers`, not by the listing's maximum capacity. `rating` is converted from the database's 0–100 scale to 0–5. Missing neighborhood, photo, bedroom, or rating values are represented as an empty string or `null`; the page uses a local illustration when a photo is missing or fails to load.
+
+The listing card also keeps `data-listing-id` set to the original `id`, and its disabled Save to Trip button exposes `data-action="save-to-trip"` for the future shortlist integration. No save, shortlist, voting, or dashboard API currently exists.
+
+Invalid or unsafe query values, unsupported currencies, and missing required currency selections return HTTP 400 with `{ "error": "..." }`. Database search failures return HTTP 500 with a generic error message.
+
 ## Step 2: pick your user, add two features
 
 Decide who your app is for, then ask the agent for two features that person would want. At least one must **save** something.
