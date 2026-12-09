@@ -1,30 +1,64 @@
 const form = document.querySelector('#search-form');
 const locationInput = document.querySelector('#location');
+const travelersInput = document.querySelector('#travelers');
+const maxPriceInput = document.querySelector('#max-price');
+const bedroomsInput = document.querySelector('#min-bedrooms');
+const ratingInput = document.querySelector('#min-rating');
+const currencyInput = document.querySelector('#currency');
+const sortInput = document.querySelector('#sort-by');
+const clearFiltersButton = document.querySelector('#clear-filters');
 const grid = document.querySelector('#listing-grid');
 const statusMessage = document.querySelector('#status');
 const resultCount = document.querySelector('#result-count');
 const resultsTitle = document.querySelector('#results-title');
 
+function setStatus(message, state = '') {
+  statusMessage.textContent = message;
+  statusMessage.className = state ? `status is-${state}` : 'status';
+  statusMessage.setAttribute('aria-busy', String(state === 'loading'));
+}
+
+function updateCurrencyRequirement() {
+  const required = maxPriceInput.value !== ''
+    || sortInput.value === 'price_asc'
+    || sortInput.value === 'price_desc';
+  currencyInput.required = required;
+  currencyInput.setCustomValidity(
+    required && !currencyInput.value
+      ? 'Choose a currency to filter or sort prices safely.'
+      : ''
+  );
+}
+
 function makeListingCard(listing) {
   const card = document.createElement('article');
   card.className = 'listing-card';
+  card.dataset.listingId = listing.id;
 
   const photo = document.createElement('div');
   photo.className = 'listing-photo';
+  const image = document.createElement('img');
+  image.loading = 'lazy';
+  let photoUrl = '';
   if (listing.photo) {
     try {
-      const photoUrl = new URL(listing.photo);
-      if (photoUrl.protocol === 'https:') {
-        const image = document.createElement('img');
-        image.src = photoUrl.href;
-        image.alt = listing.name;
-        image.loading = 'lazy';
-        photo.append(image);
-      }
+      const parsedPhotoUrl = new URL(listing.photo);
+      if (parsedPhotoUrl.protocol === 'https:') photoUrl = parsedPhotoUrl.href;
     } catch {
-      // Keep the colored photo placeholder when a listing has an invalid image URL.
+      photoUrl = '';
     }
   }
+  image.alt = photoUrl ? listing.name : 'Listing photo unavailable';
+  if (photoUrl) {
+    image.addEventListener('error', () => {
+      image.alt = 'Listing photo unavailable';
+      image.src = '/images/listing-placeholder.svg';
+    }, { once: true });
+    image.src = photoUrl;
+  } else {
+    image.src = '/images/listing-placeholder.svg';
+  }
+  photo.append(image);
 
   const details = document.createElement('div');
   details.className = 'listing-details';
@@ -43,36 +77,87 @@ function makeListingCard(listing) {
 
   const rating = document.createElement('div');
   rating.className = 'listing-rating';
-  rating.innerHTML = listing.rating === null
-    ? 'New'
-    : `<span aria-hidden="true">★</span> ${listing.rating.toFixed(1)}`;
+  if (listing.rating === null) {
+    rating.textContent = 'New';
+  } else {
+    const star = document.createElement('span');
+    star.className = 'rating-star';
+    star.setAttribute('aria-hidden', 'true');
+    star.textContent = '★';
+    rating.append(star, document.createTextNode(` ${(Math.round(listing.rating * 10) / 10).toFixed(1)}`));
+  }
 
   details.append(text, rating);
 
-  const price = document.createElement('p');
+  const features = document.createElement('p');
+  features.className = 'listing-features';
+  const capacity = listing.accommodates === null
+    ? 'Capacity not listed'
+    : `Sleeps ${listing.accommodates}`;
+  const bedrooms = listing.bedrooms === null
+    ? 'Bedrooms not listed'
+    : `${listing.bedrooms} ${listing.bedrooms === 1 ? 'bedroom' : 'bedrooms'}`;
+  features.textContent = `${capacity} · ${bedrooms}`;
+
+  const price = document.createElement('div');
   price.className = 'listing-price';
-  if (listing.price === null || !Number.isFinite(listing.price)) {
-    price.textContent = 'Price unavailable';
+  if (listing.price === null || listing.pricePerPerson === null) {
+    const unavailable = document.createElement('p');
+    unavailable.className = 'price-unavailable';
+    unavailable.textContent = 'Price unavailable';
+    price.append(unavailable);
   } else {
-    const formattedPrice = new Intl.NumberFormat(undefined, {
-      maximumFractionDigits: 0
-    }).format(listing.price);
-    price.innerHTML = `<strong>$${formattedPrice}</strong> / night`;
+    const formatAmount = amount => {
+      const options = listing.currency
+        ? { style: 'currency', currency: listing.currency, currencyDisplay: 'code', maximumFractionDigits: 2 }
+        : { maximumFractionDigits: 2 };
+      return new Intl.NumberFormat(undefined, options).format(amount);
+    };
+    const localCurrencyNote = listing.currency ? '' : ' (local currency)';
+
+    const perPerson = document.createElement('span');
+    perPerson.className = 'price-per-person';
+    perPerson.textContent = `${formatAmount(listing.pricePerPerson)}${localCurrencyNote}`;
+
+    const perPersonLabel = document.createElement('span');
+    perPersonLabel.className = 'per-person-label';
+    perPersonLabel.textContent = `per person / night · ${listing.travelers || 4} travelers`;
+
+    const total = document.createElement('p');
+    total.className = 'total-price';
+    total.textContent = `${formatAmount(listing.price)}${localCurrencyNote} total / night`;
+    price.append(perPerson, perPersonLabel, total);
   }
 
-  card.append(photo, details, price);
+  const saveButton = document.createElement('button');
+  saveButton.className = 'save-button';
+  saveButton.type = 'button';
+  saveButton.disabled = true;
+  saveButton.title = 'Trip saving will be available when the shortlist feature is ready.';
+  saveButton.dataset.action = 'save-to-trip';
+  saveButton.setAttribute('aria-label', `Save ${listing.name} to trip, coming soon`);
+  saveButton.innerHTML = '<span aria-hidden="true">♡</span> Save to Trip';
+
+  card.append(photo, details, features, price, saveButton);
   return card;
 }
 
-async function searchListings(location = '') {
+async function searchListings() {
+  const location = locationInput.value.trim();
   grid.replaceChildren();
   resultCount.textContent = '';
-  statusMessage.textContent = 'Finding lovely places to stay…';
+  setStatus('Finding stays for your crew…', 'loading');
   resultsTitle.textContent = location ? `Stays in ${location}` : 'Places to stay';
 
   try {
     const params = new URLSearchParams();
     if (location) params.set('location', location);
+    params.set('travelers', travelersInput.value);
+    params.set('minBedrooms', bedroomsInput.value || '0');
+    if (maxPriceInput.value !== '') params.set('maxPricePerPerson', maxPriceInput.value);
+    if (ratingInput.value !== '') params.set('minRating', ratingInput.value);
+    if (currencyInput.value !== '') params.set('currency', currencyInput.value);
+    params.set('sortBy', sortInput.value);
     const response = await fetch(`/api/listings?${params}`);
     const result = await response.json();
 
@@ -80,22 +165,35 @@ async function searchListings(location = '') {
       throw new Error(result.error || 'Listings could not be loaded.');
     }
 
+    resultCount.textContent = `Showing ${result.listings.length} of ${result.total} matching stays`;
     if (!result.listings.length) {
-      statusMessage.textContent = 'No stays found. Try another city or neighborhood.';
+      setStatus('No stays match those filters yet. Try another location or loosen a filter.', 'empty');
       return;
     }
 
-    statusMessage.textContent = '';
-    resultCount.textContent = `${result.listings.length} stays`;
-    grid.replaceChildren(...result.listings.map(makeListingCard));
+    setStatus('');
+    grid.replaceChildren(...result.listings.map(listing => makeListingCard({
+      ...listing,
+      travelers: result.travelers
+    })));
   } catch (error) {
-    statusMessage.textContent = error.message;
+    setStatus(error.message || 'Listings could not be loaded. Please try again.', 'error');
   }
 }
 
 form.addEventListener('submit', event => {
   event.preventDefault();
-  searchListings(locationInput.value.trim());
+  searchListings();
 });
 
+maxPriceInput.addEventListener('input', updateCurrencyRequirement);
+sortInput.addEventListener('change', updateCurrencyRequirement);
+currencyInput.addEventListener('change', updateCurrencyRequirement);
+clearFiltersButton.addEventListener('click', () => {
+  form.reset();
+  updateCurrencyRequirement();
+  searchListings();
+});
+
+updateCurrencyRequirement();
 searchListings();
