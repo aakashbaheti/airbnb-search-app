@@ -132,15 +132,58 @@ function makeListingCard(listing) {
   const saveButton = document.createElement('button');
   saveButton.className = 'save-button';
   saveButton.type = 'button';
-  saveButton.disabled = true;
-  saveButton.title = 'Trip saving will be available when the shortlist feature is ready.';
+  saveButton.title = 'Save this listing to your trip shortlist.';
   saveButton.dataset.action = 'save-to-trip';
-  saveButton.setAttribute('aria-label', `Save ${listing.name} to trip, coming soon`);
+  saveButton.setAttribute('aria-label', `Save ${listing.name} to trip`);
   saveButton.innerHTML = '<span aria-hidden="true">♡</span> Save to Trip';
 
-  card.append(photo, details, features, price, saveButton);
+  const saveStatus = document.createElement('p');
+  saveStatus.className = 'status save-status';
+  saveStatus.setAttribute('role', 'status');
+  saveStatus.setAttribute('aria-live', 'polite');
+
+  card.append(photo, details, features, price, saveButton, saveStatus);
   return card;
 }
+
+grid.addEventListener('click', async event => {
+  const button = event.target.closest('[data-action="save-to-trip"]');
+  if (!button) return;
+
+  const card = button.closest('.listing-card');
+  const saveStatus = card.querySelector('.save-status');
+  saveStatus.textContent = '';
+  saveStatus.className = 'status save-status';
+
+  const tripId = localStorage.getItem('groupStayTripId')?.trim();
+  const memberName = localStorage.getItem('groupStayMemberName')?.trim();
+  if (!tripId || !memberName) {
+    saveStatus.textContent = 'Set your display name and trip code on the Shortlist page first.';
+    saveStatus.className = 'status save-status is-error';
+    return;
+  }
+
+  const listingId = card.dataset.listingId;
+  button.disabled = true;
+  button.textContent = 'Saving…';
+  try {
+    const response = await fetch('/api/shortlist', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ tripId, listingId, memberName })
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'This listing could not be saved.');
+    button.textContent = 'Saved!';
+    button.title = 'This listing is saved to your trip shortlist.';
+  } catch (error) {
+    button.disabled = false;
+    button.textContent = 'Try Again';
+    button.title = error.message || 'This listing could not be saved.';
+    saveStatus.textContent = button.title;
+    saveStatus.className = 'status save-status is-error';
+  }
+});
 
 async function searchListings() {
   const location = locationInput.value.trim();

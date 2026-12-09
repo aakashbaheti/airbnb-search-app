@@ -3,12 +3,15 @@ require('dotenv').config();
 const express = require('express');
 const path = require('path');
 const { Decimal128, MongoClient } = require('mongodb');
+const createShortlistRouter = require('./routes/shortlist');
 
 const app = express();
 const port = process.env.PORT || 3000;
 const client = new MongoClient(process.env.MONGODB_URI, {
   serverSelectionTimeoutMS: 10000
 });
+
+app.use('/api/shortlist', createShortlistRouter({ client }));
 
 const listingLimit = 24;
 const currencyByCountryCode = {
