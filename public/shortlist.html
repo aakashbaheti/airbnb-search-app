@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <title>GroupStay | Trip shortlist</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/shortlist.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="GroupStay home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GroupStay</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="/#search">Search</a>
+        <a class="nav-link is-active" href="/shortlist.html" aria-current="page">Shortlist</a>
+        <a class="nav-link" href="/dashboard" title="Dashboard page coming soon">Dashboard</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> PLAN IT TOGETHER</p>
+          <h1 id="page-title">Your trip, <span>your shortlist.</span></h1>
+          <p class="hero-description">Save stays from Search and see which places your group likes most.</p>
+        </div>
+      </section>
+
+      <section class="search-section" aria-labelledby="trip-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">JOIN YOUR CREW</p>
+            <h2 id="trip-title">Open a trip shortlist</h2>
+          </div>
+          <p class="section-hint">Your name and trip code are remembered on this device.</p>
+        </div>
+        <form class="shortlist-form" id="trip-form">
+          <div class="filter-grid shortlist-fields">
+            <label for="member-name">
+              Display name
+              <input id="member-name" name="memberName" type="text" maxlength="80" autocomplete="name" required>
+            </label>
+            <label for="trip-code">
+              Trip code
+              <input id="trip-code" name="tripId" type="text" maxlength="100" autocomplete="off" required>
+            </label>
+          </div>
+          <button type="submit" class="search-button">View Shortlist</button>
+        </form>
+      </section>
+
+      <section class="results" aria-labelledby="shortlist-title">
+        <div class="results-heading">
+          <div>
+            <p class="eyebrow">THE GROUP'S FAVORITES</p>
+            <h2 id="shortlist-title">Saved stays</h2>
+          </div>
+          <p class="result-count" id="shortlist-count" aria-live="polite"></p>
+        </div>
+        <p class="status" id="shortlist-status" role="status" aria-live="polite"></p>
+        <div class="listing-grid" id="shortlist-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="/" aria-label="GroupStay home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GroupStay</span>
+      </a>
+      <p>Travel together. Spend smarter.</p>
+      <span class="footer-note">Made for trips worth sharing.</span>
+    </footer>
+  </body>
+</html>

@@ -303,6 +303,19 @@ h1 span {
   color: #97a7a2;
 }
 
+.shortlist-form {
+  display: grid;
+  gap: 18px;
+}
+
+.shortlist-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.shortlist-form .search-button {
+  justify-self: start;
+}
+
 .input-wrap {
   position: relative;
   display: block;
@@ -598,16 +611,89 @@ h1 span {
   margin: auto 4px 0;
   border: 1px solid var(--line);
   border-radius: 9px;
-  background: #f5f8f7;
-  color: #879691;
-  cursor: not-allowed;
+  background: var(--teal-light);
+  color: var(--teal-dark);
+  cursor: pointer;
   font-size: 11px;
   font-weight: 700;
+}
+
+.save-button:hover,
+.save-button:focus-visible {
+  border-color: #b7d9d1;
+  background: #d9eee9;
+}
+
+.save-button:disabled {
+  cursor: default;
+  opacity: 0.75;
 }
 
 .save-button span {
   margin-right: 5px;
   font-size: 15px;
+}
+
+.shortlist-card .listing-price {
+  min-height: auto;
+}
+
+.shortlist-votes {
+  margin: 12px 4px 0;
+  color: var(--teal-dark);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.shortlist-voter-names {
+  margin: 5px 4px 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.shortlist-actions {
+  display: flex;
+  gap: 9px;
+  margin: 14px 4px 0;
+}
+
+.shortlist-action {
+  min-height: 37px;
+  padding: 0 15px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.shortlist-vote-button {
+  background: var(--teal);
+  color: var(--white);
+}
+
+.shortlist-vote-button:hover,
+.shortlist-vote-button:focus-visible {
+  background: var(--teal-dark);
+}
+
+.shortlist-remove-button {
+  background: var(--white);
+  color: var(--muted);
+}
+
+.shortlist-remove-button:hover,
+.shortlist-remove-button:focus-visible {
+  border-color: #e8c4c0;
+  background: #fff8f7;
+  color: #9c3d36;
+}
+
+.shortlist-action:disabled {
+  cursor: default;
+  opacity: 0.65;
 }
 
 .site-footer {
@@ -752,6 +838,10 @@ h1 span {
   .filter-grid {
     grid-template-columns: 1fr;
     gap: 12px;
+  }
+
+  .shortlist-fields {
+    grid-template-columns: 1fr;
   }
 
   .filter-grid .filter-location {
