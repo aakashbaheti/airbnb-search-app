@@ -1,0 +1,197 @@
+/* Dashboard page only. Shared colors and layout come from styles.css. */
+[hidden] {
+  display: none !important;
+}
+
+.dashboard-hero {
+  grid-template-columns: 1fr;
+}
+
+#dashboard-content {
+  transition: opacity 150ms ease;
+}
+
+#dashboard-content.is-refreshing {
+  opacity: 0.5;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin: 0 0 21px;
+}
+
+.stat-tile,
+.chart-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+}
+
+.stat-tile dt {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.stat-tile dd {
+  margin: 8px 0 0;
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+.stat-tile .stat-name {
+  font-size: 16px;
+  letter-spacing: 0;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.stat-tile .stat-note {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.chart-card h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.chart-subtitle {
+  margin: 4px 0 18px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.bar-chart {
+  display: grid;
+  gap: 14px;
+}
+
+.bar-row {
+  display: grid;
+  gap: 5px;
+  border-radius: 6px;
+  outline-offset: 4px;
+}
+
+.bar-label {
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar-track {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-left: 1px solid #c9d8d4;
+}
+
+.bar-fill {
+  min-width: 0;
+  height: 20px;
+  flex: 0 0 0;
+  border-radius: 0 4px 4px 0;
+  background: var(--teal);
+  transition: flex-basis 250ms ease;
+}
+
+.bar-row:hover .bar-fill,
+.bar-row:focus-visible .bar-fill {
+  background: var(--teal-dark);
+}
+
+/* Every track reserves the same room for its value, so bar lengths stay comparable. */
+.bar-value {
+  width: 0;
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.bar-track {
+  margin-right: 92px;
+}
+
+.chart-card summary {
+  color: var(--teal-dark);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.table-wrap {
+  margin-top: 14px;
+  overflow-x: auto;
+}
+
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.table-wrap th,
+.table-wrap td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.table-wrap thead th {
+  color: var(--muted);
+}
+
+.table-wrap th:first-child {
+  text-align: left;
+  white-space: normal;
+}
+
+@media (max-width: 980px) {
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .chart-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .stat-tile,
+  .chart-card {
+    padding: 15px;
+  }
+
+  .stat-tile dd {
+    font-size: 20px;
+  }
+}
+
+.dashboard-hero .hero-description {
+  margin-top: 16px;
+}
