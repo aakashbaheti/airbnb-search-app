@@ -62,7 +62,8 @@ function makeShortlistCard(listing) {
 
   const voters = document.createElement('p');
   voters.className = 'shortlist-voter-names';
-  voters.textContent = `Voters: ${listing.voters.join(', ') || 'No votes yet'}`;
+  const voterNames = Array.isArray(listing.voters) ? listing.voters : [];
+  voters.textContent = `Voters: ${voterNames.join(', ') || 'No votes yet'}`;
 
   const actions = document.createElement('div');
   actions.className = 'shortlist-actions';
@@ -70,11 +71,13 @@ function makeShortlistCard(listing) {
   voteButton.className = 'shortlist-action shortlist-vote-button';
   voteButton.type = 'button';
   voteButton.dataset.action = 'vote';
+  voteButton.setAttribute('aria-label', `Vote for ${listing.name}`);
   voteButton.textContent = 'Vote';
   const removeButton = document.createElement('button');
   removeButton.className = 'shortlist-action shortlist-remove-button';
   removeButton.type = 'button';
   removeButton.dataset.action = 'remove';
+  removeButton.setAttribute('aria-label', `Remove ${listing.name} from this trip`);
   removeButton.textContent = 'Remove';
   actions.append(voteButton, removeButton);
 
@@ -109,7 +112,7 @@ async function loadShortlist() {
 
 grid.addEventListener('click', async event => {
   const button = event.target.closest('[data-action]');
-  if (!button) return;
+  if (!button || !['vote', 'remove'].includes(button.dataset.action)) return;
 
   const tripId = tripCodeInput.value.trim();
   const listingId = button.closest('.shortlist-card').dataset.listingId;
