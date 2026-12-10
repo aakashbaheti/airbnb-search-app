@@ -89,9 +89,19 @@ The example shows one listing from the `listings` array; the photo URL is illust
 
 `total` is the number of matches after every filter and before the 24-listing response limit. `id` is the original MongoDB `_id` converted to a string; use it as the saved-listing key. `price` and `pricePerPerson` are numeric JSON values converted from MongoDB Decimal128 prices, and both are in the returned listing's `currency`. The top-level `currency` is the requested currency or `null`; a listing's currency can be `null` if its country code is not mapped. `pricePerPerson` divides the nightly price by the requested `travelers`, not by the listing's maximum capacity. `rating` is converted from the database's 0–100 scale to 0–5. Missing neighborhood, photo, bedroom, or rating values are represented as an empty string or `null`; the page uses a local illustration when a photo is missing or fails to load.
 
-The listing card also keeps `data-listing-id` set to the original `id`, and its disabled Save to Trip button exposes `data-action="save-to-trip"` for the future shortlist integration. No save, shortlist, voting, or dashboard API currently exists.
+The listing card also keeps `data-listing-id` set to the original `id`, and its disabled Save to Trip button exposes `data-action="save-to-trip"` for the future shortlist integration.
 
 Invalid or unsafe query values, unsupported currencies, and missing required currency selections return HTTP 400 with `{ "error": "..." }`. Database search failures return HTTP 500 with a generic error message.
+
+## GroupStay dashboard API
+
+`GET /api/dashboard?tripId=...&market=...&groupSize=4` powers the dashboard page. One MongoDB aggregation pipeline (in `routes/dashboard.js`) reads the team's shortlist collection and does all the math:
+
+1. `$match` keeps one trip's saved stays in one market, so prices share a currency.
+2. `$project` uses `$divide` for each stay's cost per person and `$size` to count its votes.
+3. `$facet` runs four summaries on those stays: headline numbers (`$group` with `$sum`, `$avg`, `$min`), the most-voted stay, and the two charts (`$sort`).
+
+Stays too small for the group count as saved, but are left out of the average, the lowest price, and the cost chart. `GET /api/dashboard/markets?tripId=...` lists the markets for the menu. Invalid inputs return HTTP 400.
 
 ## Step 2: pick your user, add two features
 

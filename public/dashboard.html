@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <title>GroupStay | Trip dashboard</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/dashboard.css">
+    <script src="/dashboard.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="GroupStay home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GroupStay</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="/#search">Search</a>
+        <a class="nav-link" href="/shortlist.html">Shortlist</a>
+        <a class="nav-link is-active" href="/dashboard.html" aria-current="page">Dashboard</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero dashboard-hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> DECIDE TOGETHER</p>
+          <h1 id="page-title">Compare costs, <span>pick a favorite.</span></h1>
+          <p class="hero-description">See what each saved stay costs per person and which one your group likes most.</p>
+        </div>
+      </section>
+
+      <section class="search-section" aria-label="Dashboard options">
+        <form id="dashboard-form">
+          <div class="filter-grid">
+            <label for="trip-code">
+              Trip code
+              <input id="trip-code" type="text" maxlength="100" autocomplete="off" required>
+            </label>
+            <label for="market">
+              Market
+              <select id="market" disabled>
+                <option value="">Open a trip first</option>
+              </select>
+            </label>
+            <label for="group-size">
+              Group size
+              <span class="input-wrap">
+                <input id="group-size" type="number" min="1" max="100" step="1" value="4" required>
+                <span class="input-suffix">travelers</span>
+              </span>
+            </label>
+          </div>
+          <div class="search-form-footer">
+            <p class="currency-note"><span aria-hidden="true">ⓘ</span> Stays are compared within one market at a time. Prices are never converted between currencies.</p>
+            <button type="submit" class="search-button">View Dashboard</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="results" aria-labelledby="results-title">
+        <div class="results-heading">
+          <div>
+            <p class="eyebrow">YOUR GROUP AT A GLANCE</p>
+            <h2 id="results-title">Trip dashboard</h2>
+          </div>
+        </div>
+        <p class="status" id="dashboard-status" role="status" aria-live="polite"></p>
+
+        <div id="dashboard-content" hidden>
+          <dl class="stat-grid">
+            <div class="stat-tile">
+              <dt>Saved stays</dt>
+              <dd id="stat-saved"></dd>
+              <dd class="stat-note" id="stat-saved-note"></dd>
+            </div>
+            <div class="stat-tile">
+              <dt>Average per person</dt>
+              <dd id="stat-average"></dd>
+              <dd class="stat-note">per night</dd>
+            </div>
+            <div class="stat-tile">
+              <dt>Lowest per person</dt>
+              <dd id="stat-lowest"></dd>
+              <dd class="stat-note">per night</dd>
+            </div>
+            <div class="stat-tile">
+              <dt>Most voted</dt>
+              <dd class="stat-name" id="stat-voted"></dd>
+              <dd class="stat-note" id="stat-voted-note"></dd>
+            </div>
+          </dl>
+
+          <div class="chart-grid">
+            <section class="chart-card" aria-labelledby="cost-title">
+              <h3 id="cost-title">Nightly cost per person</h3>
+              <p class="chart-subtitle" id="cost-subtitle"></p>
+              <div class="bar-chart" id="cost-chart"></div>
+            </section>
+            <section class="chart-card" aria-labelledby="votes-title">
+              <h3 id="votes-title">Group votes</h3>
+              <p class="chart-subtitle">Votes for each saved stay, most popular first</p>
+              <div class="bar-chart" id="vote-chart"></div>
+            </section>
+          </div>
+
+          <details class="chart-card">
+            <summary>See the numbers as a table</summary>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Stay</th>
+                    <th scope="col">Price / night</th>
+                    <th scope="col">Per person</th>
+                    <th scope="col">Sleeps</th>
+                    <th scope="col">Votes</th>
+                  </tr>
+                </thead>
+                <tbody id="stay-rows"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="/" aria-label="GroupStay home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GroupStay</span>
+      </a>
+      <p>Travel together. Spend smarter.</p>
+      <span class="footer-note">Made for trips worth sharing.</span>
+    </footer>
+  </body>
+</html>
